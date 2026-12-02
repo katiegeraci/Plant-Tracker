@@ -1,4 +1,3 @@
-
 from bakery import assert_equal
 from drafter import *
 from dataclasses import dataclass
@@ -6,6 +5,37 @@ from dataclasses import dataclass
 hide_debug_information()
 set_website_title("Plant Tracker")
 set_website_framed(False)
+
+set_website_style("sakura")
+add_website_css("""
+body {
+    background-color: honeydew;
+    color: darkslategrey;
+}
+"""
+"""* {
+        color: darkslategrey;
+}"""
+"""button {
+        color: honeydew;
+        background-color: darkslategrey;
+        border: 4px double darkslategrey;
+        padding: 12px;
+        margin: 8px 0;
+}"""
+"""
+textarea {
+    background-color: darkslategrey;
+    color: honeydew;
+}
+"""
+"""
+input {
+    background-color: darkslategrey;
+    color: honeydew;
+}
+"""
+)
 
 # -------------------------
 # Dataclasses
@@ -105,7 +135,7 @@ def go_view_plants(state: State) -> Page:
     '''
     content = [
         Header("My Plants:", 2),
-        Header("Select Favorite", 2)
+        Header("Select Favorite (Only Select One)", 2)
     ]
 
     if len(state.plants) == 0:
@@ -146,7 +176,7 @@ assert_equal(go_view_plants(State(plants=[], selected_plant=-1,
     Page(State(plants=[], selected_plant=-1, watered_plants=[],
                favorite_plant=None), [
         Header('My Plants:', 2),
-        Header('Select Favorite', 2),
+        Header('Select Favorite (Only Select One)', 2),
         'You have no plants.',
         '\n',
         Button('Go Home', 'go_home'),
@@ -588,7 +618,7 @@ assert_equal(add_plant(State(plants=[],
           watered_plants=[],
           favorite_plant=None), [
         Header('My Plants:', 2),
-        Header('Select Favorite', 2),
+        Header('Select Favorite (Only Select One)', 2),
         'Audrey II',
         Button('View Details', 'go_plant_details',
         arguments=[Argument('plant_index', 0)]),
@@ -755,7 +785,7 @@ assert_equal(remove_plant(State(plants=[Plant(name='Audrey II',
     selected_plant=0, watered_plants=[], favorite_plant=None)),
     Page(State(plants=[], selected_plant=-1, watered_plants=[], favorite_plant=None), [
         Header('My Plants:', 2),
-        Header('Select Favorite', 2),
+        Header('Select Favorite (Only Select One)', 2),
         'You have no plants.',
         '\n',
         Button('Go Home', 'go_home'),
@@ -904,7 +934,7 @@ assert_equal(select_favorite(State(
           watered_plants=[],
           favorite_plant=None), [
         Header('My Plants:', 2),
-        Header('Select Favorite', 2),
+        Header('Select Favorite (Only Select One)', 2),
         'Audrey II',
         Button('View Details', 'go_plant_details', arguments=[Argument('plant_index', 0)]),
         '\n',
